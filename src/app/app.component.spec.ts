@@ -22,19 +22,35 @@ describe('AppComponent', () => {
     click('start-monitoring');
     click('start-monitoring');
     expect(getText('listener-count')).toBe('1');
+    click('emit-job');
+    expect(queryAll('job-event').length).toBe(1);
+  });
+
+  it('should add one card per emitted job after start', () => {
+    click('start-monitoring');
+    click('emit-job');
+    click('emit-job');
+    const cards = queryAll('job-event');
+    expect(cards.length).toBe(2);
+    expect(cards[0].textContent?.trim()).toBe('Job finished');
   });
 
   it('should stop receiving events after stop', () => {
     click('start-monitoring');
+    click('emit-job');
+    expect(queryAll('job-event').length).toBe(1);
     click('stop-monitoring');
     click('emit-job');
-    expect(queryAll('job-event').length).toBe(0);
+    expect(queryAll('job-event').length).toBe(1);
+    expect(getText('listener-count')).toBe('0');
   });
 
   it('should rebuild exactly one listener on reconnect', () => {
     click('start-monitoring');
     click('reconnect-monitoring');
     expect(getText('listener-count')).toBe('1');
+    click('emit-job');
+    expect(queryAll('job-event').length).toBe(1);
   });
 
   function click(testId: string): void {
