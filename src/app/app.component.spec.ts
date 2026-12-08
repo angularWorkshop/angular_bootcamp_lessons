@@ -42,6 +42,16 @@ describe('AppComponent', () => {
     expect(getText('total-price')).toBe('Total price: $31');
   });
 
+  it('should show the in-progress status for one to three tickets', () => {
+    click('increase-children');
+    expect(getText('booking-status')).toBe('Booking in progress');
+
+    click('increase-adults');
+    click('increase-adults');
+    expect(getText('total-tickets')).toBe('Total tickets: 3');
+    expect(getText('booking-status')).toBe('Booking in progress');
+  });
+
   it('should change booking status when the booking becomes large enough', () => {
     click('increase-adults');
     click('increase-adults');
