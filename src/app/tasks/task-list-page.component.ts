@@ -25,6 +25,11 @@ export class TaskListPageComponent implements OnInit {
     this.loadTasks();
   }
 
+  protected simulateSyncFailure(): void {
+    this.taskRepositoryService.simulateNextListFailure();
+    this.loadTasks();
+  }
+
   protected goToCreateTask(): void {
     void this.router.navigateByUrl('/tasks/new');
   }

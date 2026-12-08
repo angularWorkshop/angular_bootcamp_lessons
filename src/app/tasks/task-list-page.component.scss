@@ -14,6 +14,17 @@
   margin-bottom: 22px;
 }
 
+.board__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.board__header button.board__secondary {
+  background: #e0e7ff;
+  color: #1e3a8a;
+}
+
 .board__eyebrow {
   margin: 0 0 8px;
   font-size: 12px;
