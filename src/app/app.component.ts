@@ -1,7 +1,5 @@
 import { Component, signal, computed } from '@angular/core';
 
-// TODO: Import CategoryFilterComponent and add it to imports array
-
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',

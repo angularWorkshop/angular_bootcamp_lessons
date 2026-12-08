@@ -15,7 +15,5 @@ import { Component } from '@angular/core';
   `,
 })
 export class CategoryFilterComponent {
-  // TODO: Declare categories = input.required<string[]>()
-  // TODO: Declare selected = output<string>() — emits selected category name
-  // TODO: Declare cleared = output() — emits when filter is cleared
+  // TODO: Declare the categories signal input and the selected / cleared outputs
 }
