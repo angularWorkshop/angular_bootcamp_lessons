@@ -13,6 +13,14 @@
     <button class="fallback-shell__button" type="button" data-testid="load-suggestions-btn" (click)="loadSuggestions()">
       Load suggestions
     </button>
+    <button
+      class="fallback-shell__button fallback-shell__button--secondary"
+      type="button"
+      data-testid="simulate-failure-btn"
+      (click)="simulateFailure()"
+    >
+      Fail next request
+    </button>
   </section>
 
   <section class="fallback-shell__content">

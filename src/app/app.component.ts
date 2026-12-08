@@ -20,6 +20,10 @@ export class AppComponent {
 
   public constructor(private readonly lessonSuggestionsService: LessonSuggestionsService) {}
 
+  protected simulateFailure(): void {
+    this.lessonSuggestionsService.simulateNextFailure();
+  }
+
   protected loadSuggestions(): void {
     this.isLoading = true;
     this.isUsingFallback = false;
