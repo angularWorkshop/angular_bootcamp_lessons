@@ -45,13 +45,29 @@ describe('AppComponent', () => {
     expect(cards[1]?.textContent).toContain('Template Inputs Practice');
   });
 
-  it('should show lesson durations from the typed input model', () => {
-    expect(host.textContent).toContain('12 min');
-    expect(host.textContent).toContain('27 min');
+  it('should show each lesson duration and level inside its own card', () => {
+    const cards = host.querySelectorAll<HTMLElement>('[data-testid="lesson-card"]');
+    const secondCardText = cards[1]?.textContent?.replace('Template Inputs Practice', '') ?? '';
+
+    expect(cards[0]?.textContent).toContain('12 min');
+    expect(cards[0]?.textContent).toContain('Beginner');
+    expect(secondCardText).toContain('27 min');
+    expect(secondCardText).toContain('Practice');
   });
 
-  it('should show lesson levels from the typed input model', () => {
-    expect(host.textContent).toContain('Beginner');
-    expect(host.textContent).toContain('Practice');
+  it('should take duration and level from the lesson input', () => {
+    const cardFixture = TestBed.createComponent(LessonPreviewCardComponent);
+
+    cardFixture.componentRef.setInput('lesson', {
+      title: 'Signals Deep Dive',
+      format: 'Workshop',
+      duration: '45 min',
+      level: 'Advanced',
+    });
+    cardFixture.detectChanges();
+
+    const text = (cardFixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('45 min');
+    expect(text).toContain('Advanced');
   });
 });
