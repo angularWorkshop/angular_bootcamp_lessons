@@ -26,6 +26,24 @@ describe('AppComponent', () => {
     expect(getAttr('name-input', 'aria-describedby')).toBe('name-error');
     expect(getText('focus-target')).toBe('name');
     expect(getText('live-region')).toBe('Fix the highlighted fields before submitting.');
+    expect(getAttr('name-input', 'aria-invalid')).toBe('true');
+    expect(getAttr('email-input', 'aria-invalid')).toBe('true');
+    expect(document.activeElement).toBe(query('name-input'));
+  });
+
+  it('should point to the email field when only the email is wrong', () => {
+    setInput('name-input', 'Mia');
+    setInput('email-input', 'mia@example');
+    submitForm();
+    fixture.detectChanges();
+    expect(query('name-error')).toBeNull();
+    expect(getAttr('name-input', 'aria-invalid')).toBeNull();
+    expect(getAttr('name-input', 'aria-describedby')).toBeNull();
+    expect(getText('email-error')).toBe('Enter a valid email.');
+    expect(getAttr('email-input', 'aria-describedby')).toBe('email-error');
+    expect(getText('focus-target')).toBe('email');
+    expect(document.activeElement).toBe(query('email-input'));
+    expect(query('success-state')).toBeNull();
   });
 
   it('should clear the errors and show success after a valid submit', () => {
@@ -37,6 +55,9 @@ describe('AppComponent', () => {
     expect(query('email-error')).toBeNull();
     expect(getText('success-state')).toBe('Profile saved.');
     expect(getText('focus-target')).toBe('none');
+    expect(getText('live-region')).toBe('Profile saved.');
+    expect(getAttr('name-input', 'aria-invalid')).toBeNull();
+    expect(getAttr('email-input', 'aria-invalid')).toBeNull();
   });
 
   function setInput(testId: string, value: string): void {

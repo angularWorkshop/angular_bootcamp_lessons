@@ -16,7 +16,13 @@ export class AppComponent {
   protected submitSuccess = false;
 
   protected submit(): void {
-    // TODO: validate the fields, link the errors to aria-describedby, update the live region,
-    // and remember the first invalid field id for focus-first-error behavior.
+    // TODO: validate both fields, fill errors, liveMessage, submitSuccess and firstInvalidFieldId.
+  }
+
+  // Called by the template right after submit(): moves keyboard focus to the first invalid field.
+  protected focusFirstInvalid(): void {
+    if (this.firstInvalidFieldId !== 'none') {
+      document.getElementById(this.firstInvalidFieldId)?.focus();
+    }
   }
 }
