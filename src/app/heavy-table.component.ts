@@ -10,11 +10,13 @@
           <tr><th>Product</th><th>Units</th><th>Revenue</th></tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of rows">
-            <td>{{ row.product }}</td>
-            <td>{{ row.units }}</td>
-            <td>{{ row.revenue }}</td>
-          </tr>
+          @for (row of rows; track row.product) {
+            <tr>
+              <td>{{ row.product }}</td>
+              <td>{{ row.units }}</td>
+              <td>{{ row.revenue }}</td>
+            </tr>
+          }
         </tbody>
       </table>
     </section>
