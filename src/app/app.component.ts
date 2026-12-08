@@ -17,16 +17,12 @@ export class AppComponent {
   protected state: PageState = 'empty';
   protected products: Product[] = [];
 
-  // TODO: реализуй метод — установи state в 'loading', очисти products
+  // TODO: каждый метод переводит страницу в своё состояние (что именно — в задании урока)
   showLoading(): void {}
 
-  // TODO: реализуй метод — установи state в 'success', заполни products
-  // [{ id: 1, name: 'Laptop', price: 1200 }, { id: 2, name: 'Keyboard', price: 85 }, { id: 3, name: 'Monitor', price: 450 }]
   showSuccess(): void {}
 
-  // TODO: реализуй метод — установи state в 'empty', очисти products
   showEmpty(): void {}
 
-  // TODO: реализуй метод — установи state в 'error', очисти products
   showError(): void {}
 }
