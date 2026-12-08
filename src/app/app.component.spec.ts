@@ -52,6 +52,8 @@ describe('AppComponent', () => {
     expect(getText('full-name-required-error')).toBe('Full name is required.');
     expect(getText('email-required-error')).toBe('Email is required.');
     expect(getText('track-required-error')).toBe('Choose a learning track.');
+    expect(host.querySelector('[data-testid="submitted-state"]')).toBeNull();
+    expect(host.querySelector('[data-testid="empty-state"]')).toBeTruthy();
   });
 
   it('should show minlength and invalid email errors for touched invalid fields', () => {
