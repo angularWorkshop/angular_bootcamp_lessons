@@ -5,6 +5,11 @@ import { lessonRedirectResolver } from './lesson-redirect.resolver';
 
 export const routes: Routes = [
   {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'details/7',
+  },
+  {
     path: 'details/:id',
     component: DetailsPageComponent,
     resolve: {
