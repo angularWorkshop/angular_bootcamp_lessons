@@ -1,4 +1,6 @@
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, convertToParamMap } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, convertToParamMap, provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { routes } from './app.routes';
 import { TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { lessonRedirectResolver } from './lesson-redirect.resolver';
@@ -55,5 +57,25 @@ describe('Exercise 33.2 — resolver error redirect', () => {
         done();
       },
     });
+  });
+
+  it('should show the error page when opening a lesson that fails to load', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        {
+          provide: LessonDataService,
+          useValue: { getLessonById: () => throwError(() => ({ status: 404, message: 'Missing lesson' })) },
+        },
+      ],
+    });
+
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/details/404').catch(() => undefined);
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(TestBed.inject(Router).url).toBe('/error');
+    expect(harness.routeNativeElement?.querySelector('[data-testid="error-page"]')).not.toBeNull();
   });
 });
