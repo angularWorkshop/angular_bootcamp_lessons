@@ -18,9 +18,16 @@ describe('AppComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should append a new event to the feed', () => {
+  it('should add a new event to the feed', () => {
     click('push-event');
-    expect(query('feed-event-New comment from Mia')).toBeTruthy();
+    expect(getText('feed-event-evt-1')).toBe('New comment from Mia');
+  });
+
+  it('should keep older events and put the newest one first', () => {
+    click('push-event');
+    click('push-event');
+    const cards = Array.from(host.querySelectorAll('[data-testid^="feed-event-"]'));
+    expect(cards.map(card => card.getAttribute('data-testid'))).toEqual(['feed-event-evt-2', 'feed-event-evt-1']);
   });
 
   it('should move the connection status into reconnecting and back to connected', () => {
@@ -28,6 +35,15 @@ describe('AppComponent', () => {
     expect(getText('connection-status')).toBe('reconnecting');
     click('reconnect');
     expect(getText('connection-status')).toBe('connected');
+  });
+
+  it('should keep the feed while reconnecting', () => {
+    click('push-event');
+    click('disconnect');
+    click('push-event');
+    expect(getText('connection-status')).toBe('reconnecting');
+    expect(query('feed-event-evt-1')).toBeTruthy();
+    expect(query('feed-event-evt-2')).toBeTruthy();
   });
 
   function click(testId: string): void {
