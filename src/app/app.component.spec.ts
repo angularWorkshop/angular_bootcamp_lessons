@@ -1,5 +1,6 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { ElementRef, EventEmitter, OutputEmitterRef, isSignal } from '@angular/core';
 
 function tryImport(paths: string[]): any {
   for (const p of paths) {
@@ -72,15 +73,19 @@ describe('Exercise 28.1 — viewChild() Signal Query', () => {
     expect(cmpDef?.standalone !== false).toBe(true);
   });
 
-  it('SearchBoxComponent should use viewChild (has no @ViewChild decorator)', () => {
-    if (!SearchBoxComponent) return pending('SearchBoxComponent not found');
-    const propDecorators = (SearchBoxComponent as any).__prop__metadata__;
-    const hasOldViewChild = propDecorators
-      ? Object.values(propDecorators).some((decorators: any) =>
-          Array.isArray(decorators) && decorators.some((d: any) => d.ngMetadataName === 'ViewChild')
-        )
-      : false;
-    expect(hasOldViewChild).toBe(false);
+  it('SearchBoxComponent should get the input through a viewChild() signal query', () => {
+    expect(SearchBoxComponent).toBeTruthy();
+    const box = fixture.debugElement.query((de) => de.componentInstance instanceof SearchBoxComponent);
+    expect(box).toBeTruthy();
+    const instance = box.componentInstance;
+    const input = getInput(fixture);
+    const queries = Object.keys(instance).filter((key) => {
+      const field = instance[key];
+      if (!isSignal(field)) return false;
+      const value = (field as () => unknown)();
+      return value instanceof ElementRef && value.nativeElement === input;
+    });
+    expect(queries.length).toBe(1);
   });
 
   it('should render the search input', () => {
@@ -136,6 +141,10 @@ describe('Exercise 28.1 — viewChild() Signal Query', () => {
     if (!SearchBoxComponent) return pending('SearchBoxComponent not found');
     const cmpDef = (SearchBoxComponent as any).ɵcmp;
     expect(cmpDef.outputs?.queryChange).toBeTruthy();
+    const box = fixture.debugElement.query((de) => de.componentInstance instanceof SearchBoxComponent);
+    const queryChange = box.componentInstance.queryChange;
+    expect(queryChange instanceof OutputEmitterRef).toBe(true);
+    expect(queryChange instanceof EventEmitter).toBe(false);
   });
 
   it('should propagate query to parent via output', () => {
