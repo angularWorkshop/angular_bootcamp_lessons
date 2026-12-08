@@ -10,8 +10,7 @@ describe('AppComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AppComponent],
-      imports: [CourseOverviewCardComponent, PracticeStatusCardComponent],
+      imports: [AppModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AppComponent);
