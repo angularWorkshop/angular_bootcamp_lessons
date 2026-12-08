@@ -4,6 +4,14 @@ import { AppComponent } from './app.component';
 import { LessonPreview } from './lesson-stream.models';
 import { LessonStreamService } from './lesson-stream.service';
 
+jest.mock('rxjs', () => {
+  const actual = jest.requireActual('rxjs');
+
+  return { ...actual, tap: jest.fn(actual.tap) };
+});
+
+const { tap: tapSpy } = jest.requireMock('rxjs') as { tap: jest.Mock };
+
 describe('AppComponent', () => {
   let fixture: ComponentFixture<AppComponent>;
   let host: HTMLElement;
@@ -87,6 +95,16 @@ describe('AppComponent', () => {
     expect(getAll('lesson-format')).toEqual(['Video', 'Workshop']);
     expect(getAll('lesson-duration')).toEqual(['18 min', '42 min']);
     expect(getAll('lesson-badge')).toEqual(['New', 'Ready']);
+  });
+
+  it('should update the state through tap inside the stream pipeline', () => {
+    lessonStreamService.getLessonStream.mockReturnValue(of(sampleLessons));
+    tapSpy.mockClear();
+
+    clickButton('load-stream-btn');
+
+    expect(tapSpy).toHaveBeenCalled();
+    expectOnlyState('success-state');
   });
 
   it('should return to the empty state when the stream emits an empty list', () => {
