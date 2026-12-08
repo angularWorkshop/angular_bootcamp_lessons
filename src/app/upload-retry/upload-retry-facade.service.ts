@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { UploadRetryApiService } from './upload-retry-api.service';
 import { RetryFileVm, INPUT_FILES } from './upload-retry.models';
 
@@ -6,6 +7,7 @@ import { RetryFileVm, INPUT_FILES } from './upload-retry.models';
 export class UploadRetryFacadeService {
   public readonly files = signal<RetryFileVm[]>([]);
   public readonly rejected = signal<string[]>([]);
+  private readonly uploads = new Map<string, Subscription>();
 
   public constructor(private readonly api: UploadRetryApiService) {}
 
@@ -25,7 +27,8 @@ export class UploadRetryFacadeService {
 
   public startFile(fileId: string): void {
     this.files.update(list => list.map(file => file.id === fileId ? { ...file, status: 'uploading', progress: 10, error: '' } : file));
-    this.api.start(fileId).subscribe({
+    this.uploads.get(fileId)?.unsubscribe();
+    const upload = this.api.start(fileId).subscribe({
       next: () => {
         this.files.update(list => list.map(file => file.id === fileId ? { ...file, status: 'done', progress: 100, error: '' } : file));
       },
@@ -33,9 +36,12 @@ export class UploadRetryFacadeService {
         this.files.update(list => list.map(file => file.id === fileId ? { ...file, status: 'failed', progress: 10, error: 'Upload failed' } : file));
       },
     });
+    this.uploads.set(fileId, upload);
   }
 
   public cancelFile(fileId: string): void {
+    this.uploads.get(fileId)?.unsubscribe();
+    this.uploads.delete(fileId);
     this.files.update(list => list.map(file => file.id === fileId ? { ...file, status: 'canceled' } : file));
   }
 
