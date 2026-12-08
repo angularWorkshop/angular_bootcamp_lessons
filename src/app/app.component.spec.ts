@@ -48,6 +48,8 @@ describe('AppComponent', () => {
     click('complete-first-lesson');
 
     expect(fixture.componentInstance['lessons']).not.toBe(initialLessons);
+    expect(fixture.componentInstance['lessons'][0]).not.toBe(initialLessons[0]);
+    expect(initialLessons[0].completed).toBe(false);
     expect(fixture.componentInstance['lessons'][0]).toEqual({
       id: 1,
       title: 'Angular Signals',
@@ -77,6 +79,7 @@ describe('AppComponent', () => {
     click('reset-checklist');
 
     expect(fixture.componentInstance['lessons']).not.toBe(updatedLessons);
+    expect(updatedLessons[0].completed).toBe(true);
     expect(fixture.componentInstance['lessons'].every((lesson: any) => !lesson.completed)).toBe(true);
   });
 });
