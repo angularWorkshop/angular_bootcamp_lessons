@@ -64,6 +64,7 @@ describe('AppComponent — Task Tracker', () => {
     typeAndAdd(fixture, 'Buy groceries');
     expect(getText(fixture, 'total-count')).toBe('Total: 1');
     expect(fixture.nativeElement.querySelectorAll('.tracker__item').length).toBe(1);
+    expect(TestBed.inject(TaskService).allTasks().map((t) => t.title)).toEqual(['Buy groceries']);
   });
 
   it('should hide empty message after adding a task', () => {
@@ -81,6 +82,27 @@ describe('AppComponent — Task Tracker', () => {
   it('should not add empty tasks', () => {
     typeAndAdd(fixture, '   ');
     expect(getText(fixture, 'total-count')).toBe('Total: 0');
+  });
+
+  it('should keep task logic and counters in TaskService', () => {
+    const service = TestBed.inject(TaskService);
+    service.addTask('  First  ');
+    service.addTask('   ');
+    service.addTask('Second');
+
+    expect(service.allTasks().map((t) => t.title)).toEqual(['First', 'Second']);
+
+    const [first, second] = service.allTasks();
+    expect(first.id).not.toBe(second.id);
+
+    service.toggleTask(first.id);
+    expect(service.totalCount()).toBe(2);
+    expect(service.completedCount()).toBe(1);
+    expect(service.remainingCount()).toBe(1);
+
+    service.removeTask(second.id);
+    expect(service.allTasks().map((t) => t.title)).toEqual(['First']);
+    expect(service.totalCount()).toBe(1);
   });
 
   it('should toggle a task done and update completed count', () => {
