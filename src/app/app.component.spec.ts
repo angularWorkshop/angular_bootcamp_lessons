@@ -55,10 +55,17 @@ describe('AppComponent', () => {
 
   it('should avoid manual subscribe in component code and rely on AsyncPipe', () => {
     const sourcePath = path.join(process.cwd(), 'src/app/app.component.ts');
-    const source = fs.readFileSync(sourcePath, 'utf8');
+    const templatePath = path.join(process.cwd(), 'src/app/app.component.html');
+    const source = stripComments(fs.readFileSync(sourcePath, 'utf8'));
+    const template = fs.readFileSync(templatePath, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 
     expect(source).not.toMatch(/\.subscribe\s*\(/);
+    expect(template).toMatch(/\|\s*async\b/);
   });
+
+  function stripComments(code: string): string {
+    return code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  }
 
   function flushLessons(lessons: Array<{ id: number; title: string; level: string }>): void {
     const request = httpTestingController.expectOne('/api/lesson-feed');
