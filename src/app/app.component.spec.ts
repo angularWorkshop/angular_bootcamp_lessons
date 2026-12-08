@@ -1,6 +1,8 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { UserService } from './user.service';
+import { isSignal } from '@angular/core';
+import { Subject } from 'rxjs';
 
 function getText(el: HTMLElement, testId: string): string {
   const target = el.querySelector(`[data-testid="${testId}"]`);
@@ -59,11 +61,12 @@ describe('Exercise 29.1 — toSignal: Observable to Signal', () => {
     expect(getText(fixture.nativeElement, 'admin-count')).toBe('Admins: 2');
   });
 
-  // --- No async pipe ---
+  // --- toSignal instead of async pipe ---
 
-  it('should NOT use async pipe in template', () => {
-    const html = fixture.nativeElement.innerHTML;
-    expect(html).not.toContain('| async');
+  it('users should be a signal holding the array from the service', () => {
+    const app = fixture.componentInstance as any;
+    expect(isSignal(app.users)).toBe(true);
+    expect(app.users().length).toBe(5);
   });
 
   it('should render all 5 users with correct data', () => {
@@ -83,5 +86,34 @@ describe('Exercise 29.1 — toSignal: Observable to Signal', () => {
       const email = card.querySelector('[data-testid="user-email"]')?.textContent?.trim();
       expect(email).toBe(expectedEmails[i - 1]);
     }
+  });
+});
+
+describe('Exercise 29.1 — toSignal follows the stream', () => {
+  it('should start empty and update the page when the stream emits', async () => {
+    const users$ = new Subject<any[]>();
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [AppComponent],
+      providers: [{ provide: UserService, useValue: { getUsers: () => users$.asObservable() } }],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const app = fixture.componentInstance as any;
+    expect(isSignal(app.users)).toBe(true);
+    expect(app.users()).toEqual([]);
+    expect(getText(fixture.nativeElement, 'total-count')).toBe('Total: 0 users');
+
+    users$.next([
+      { id: 7, name: 'Ivan Orlov', email: 'ivan@example.com', role: 'admin' },
+      { id: 8, name: 'Olga Kim', email: 'olga@example.com', role: 'user' },
+      { id: 9, name: 'Pavel Lee', email: 'pavel@example.com', role: 'user' },
+    ]);
+    fixture.detectChanges();
+
+    expect(getText(fixture.nativeElement, 'total-count')).toBe('Total: 3 users');
+    expect(getText(fixture.nativeElement, 'admin-count')).toBe('Admins: 1');
+    expect(fixture.nativeElement.querySelectorAll('.user-card').length).toBe(3);
   });
 });

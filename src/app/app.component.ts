@@ -10,8 +10,6 @@ import { Component } from '@angular/core';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  // TODO: Inject UserService via inject()
-  // TODO: Declare users = toSignal(this.userService.getUsers(), { initialValue: [] })
-  // TODO: Declare totalCount = computed(() => this.users().length)
-  // TODO: Declare adminCount = computed(() => this.users().filter(u => u.role === 'admin').length)
+  // TODO: Inject UserService and turn getUsers() into the users signal (empty array before the first value)
+  // TODO: Derive totalCount and adminCount from users
 }
