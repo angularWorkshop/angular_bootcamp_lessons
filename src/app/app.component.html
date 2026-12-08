@@ -15,7 +15,10 @@
     @if (confirmOpen) {
       <section class="dialog" data-testid="confirm-dialog">
         <p>Confirm the bulk delete.</p>
-        <div class="actions"><button type="button" data-testid="confirm-delete" (click)="confirmDelete()">Confirm delete</button></div>
+        <div class="actions">
+          <button type="button" data-testid="confirm-delete" (click)="confirmDelete()">Confirm delete</button>
+          <button type="button" class="secondary" data-testid="cancel-delete" (click)="cancelDelete()">Cancel</button>
+        </div>
       </section>
     }
     @if (snackbar) {
