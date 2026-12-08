@@ -68,10 +68,17 @@ describe('LessonApiService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should expose a typed lessons stream', () => {
-    const getLessons: () => Observable<LessonDto[]> = () => service.getLessons();
+  it('should emit lessons only after the HTTP response arrives', () => {
+    const lessons$: Observable<LessonDto[]> = service.getLessons();
+    const emitted: LessonDto[][] = [];
 
-    expect(getLessons).toBeTruthy();
+    lessons$.subscribe((lessons) => emitted.push(lessons));
+
+    expect(emitted).toEqual([]);
+
+    httpMock.expectOne('/api/lessons').flush({ items: [], total: 0 } satisfies LessonApiResponse);
+
+    expect(emitted).toEqual([[]]);
   });
 
   it('should request the lessons collection from the API', () => {
