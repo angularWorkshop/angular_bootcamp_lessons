@@ -46,6 +46,7 @@ describe('AppComponent', () => {
   it('should render each card with both a name and a role', () => {
     const cards = host.querySelectorAll('[data-testid="user-card"]');
 
+    expect(cards.length).toBeGreaterThan(0);
     cards.forEach(card => {
       const name = card.querySelector('[data-testid="user-name"]');
       const role = card.querySelector('[data-testid="user-role"]');
@@ -55,6 +56,17 @@ describe('AppComponent', () => {
       expect(name?.textContent?.trim().length).toBeGreaterThan(0);
       expect(role?.textContent?.trim().length).toBeGreaterThan(0);
     });
+  });
+
+  it('should render the cards from the users array', () => {
+    (fixture.componentInstance as any).users = [
+      { id: 10, name: 'Olga Park', role: 'Team Lead' },
+      { id: 11, name: 'Ivan Moss', role: 'DevOps Engineer' },
+    ];
+    fixture.detectChanges();
+
+    expect(getAll('user-name')).toEqual(['Olga Park', 'Ivan Moss']);
+    expect(getAll('user-role')).toEqual(['Team Lead', 'DevOps Engineer']);
   });
 
   function getAll(testId: string): string[] {
