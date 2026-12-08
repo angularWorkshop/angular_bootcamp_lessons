@@ -57,6 +57,17 @@ describe('AppComponent', () => {
     expect(indices).toEqual(['1', '2', '3']);
   });
 
+  it('should keep the DOM nodes of tasks that stay after refresh (track by id)', () => {
+    const itemsBefore = Array.from(host.querySelectorAll('[data-testid="task-item"]'));
+    const createComponentsItem = itemsBefore.find(item => item.textContent?.includes('Create components'));
+
+    clickButton('refresh-btn');
+
+    const itemsAfter = Array.from(host.querySelectorAll('[data-testid="task-item"]'));
+    expect(createComponentsItem).toBeTruthy();
+    expect(itemsAfter[0]).toBe(createComponentsItem);
+  });
+
   it('should show empty message after clicking Clear All', () => {
     clickButton('clear-btn');
 
