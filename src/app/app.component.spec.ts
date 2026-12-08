@@ -154,6 +154,16 @@ describe('Feature-based structure', () => {
     expect(fs.existsSync(filePath)).toBe(true);
   });
 
+  it('should NOT have flat note-list.component.ts in app root', () => {
+    const filePath = path.join(appDir, 'note-list.component.ts');
+    expect(fs.existsSync(filePath)).toBe(false);
+  });
+
+  it('should NOT have flat contact-list.component.ts in app root', () => {
+    const filePath = path.join(appDir, 'contact-list.component.ts');
+    expect(fs.existsSync(filePath)).toBe(false);
+  });
+
   it('should NOT have flat note.service.ts in app root', () => {
     const filePath = path.join(appDir, 'note.service.ts');
     expect(fs.existsSync(filePath)).toBe(false);
