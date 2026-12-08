@@ -57,6 +57,29 @@ describe('AppComponent', () => {
     expect(contactLink?.getAttribute('href')).toBe('mailto:annie.case@example.com');
   });
 
+  it('should follow the user model when it changes, including the offline state', () => {
+    (fixture.componentInstance as any).user = {
+      fullName: 'Max Ray',
+      role: 'Angular Mentor',
+      city: 'Riga',
+      email: 'max.ray@example.com',
+      avatarUrl: 'https://example.com/max-ray.png',
+      isOnline: false,
+    };
+    fixture.detectChanges();
+
+    const avatar = host.querySelector('[data-testid="user-avatar"]') as HTMLImageElement | null;
+    const status = host.querySelector('[data-testid="user-status"]');
+    const contactLink = host.querySelector('[data-testid="contact-link"]') as HTMLAnchorElement | null;
+
+    expect(avatar?.getAttribute('src')).toBe('https://example.com/max-ray.png');
+    expect(avatar?.getAttribute('alt')).toBe('Max Ray');
+    expect(avatar?.getAttribute('title')).toBe('Max Ray');
+    expect(getText('user-status')).toBe('Offline');
+    expect(status?.classList.contains('profile-card__status--online')).toBe(false);
+    expect(contactLink?.getAttribute('href')).toBe('mailto:max.ray@example.com');
+  });
+
   function getText(testId: string): string {
     const element = host.querySelector(`[data-testid="${testId}"]`);
 
