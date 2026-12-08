@@ -119,6 +119,38 @@ describe('AppComponent', () => {
     expect(getAll('result-level')).toEqual(['Advanced', 'Beginner']);
   });
 
+  it('should not repeat the request when the debounced query did not change', async () => {
+    const pendingResults = new Subject<SearchLesson[]>();
+    lessonSearchService.searchLessons.mockReturnValue(pendingResults.asObservable());
+
+    typeQuery('rx');
+    await wait(350);
+    fixture.detectChanges();
+
+    typeQuery('rxj');
+    typeQuery('rx');
+    await wait(350);
+    fixture.detectChanges();
+
+    expect(lessonSearchService.searchLessons).toHaveBeenCalledTimes(1);
+  });
+
+  it('should return to idle without a request when the query is cleared', async () => {
+    const pendingResults = new Subject<SearchLesson[]>();
+    lessonSearchService.searchLessons.mockReturnValue(pendingResults.asObservable());
+
+    typeQuery('rx');
+    await wait(350);
+    fixture.detectChanges();
+
+    typeQuery('');
+    await wait(350);
+    fixture.detectChanges();
+
+    expect(lessonSearchService.searchLessons).toHaveBeenCalledTimes(1);
+    expectOnlyState('idle-state');
+  });
+
   function typeQuery(value: string): void {
     const input = getInput();
 
