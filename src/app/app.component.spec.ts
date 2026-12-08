@@ -54,13 +54,13 @@ describe('AppComponent', () => {
   it('should name the final verification step', () => {
     const verifyCard = host.querySelector('[data-testid="launch-step-verify"]');
 
-    expect(verifyCard?.textContent).toContain('Verify root component');
+    expect(verifyCard?.querySelector('h2')?.textContent?.trim()).toBe('Verify root component');
   });
 
   it('should explain that app-root stays mounted as the root selector', () => {
     const verifyCard = host.querySelector('[data-testid="launch-step-verify"]');
 
-    expect(verifyCard?.textContent).toContain('app-root');
+    expect(verifyCard?.querySelector('p')?.textContent).toContain('app-root');
   });
 
   it('should keep the app root selector set to app-root', () => {
