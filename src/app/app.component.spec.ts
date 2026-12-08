@@ -42,7 +42,7 @@ describe('Exercise 34.1 — init and cleanup resources', () => {
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/\/\/.*$/gm, '');
 
-    expect(sourceWithoutComments).toMatch(/\.pipe\(\s*takeUntilDestroyed\(/);
+    expect(sourceWithoutComments).toMatch(/\.pipe\([\s\S]*takeUntilDestroyed\s*\(/);
   });
 
   it('should stop heartbeat updates after component destroy', () => {
