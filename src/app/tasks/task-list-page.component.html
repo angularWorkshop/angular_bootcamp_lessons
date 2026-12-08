@@ -4,7 +4,12 @@
       <p class="board__eyebrow">Task Board</p>
       <h2 data-testid="task-board-title">Tasks Workspace</h2>
     </div>
-    <button type="button" data-testid="create-task-btn" (click)="goToCreateTask()">Create Task</button>
+    <div class="board__actions">
+      <button type="button" class="board__secondary" data-testid="simulate-failure-btn" (click)="simulateSyncFailure()">
+        Simulate sync failure
+      </button>
+      <button type="button" data-testid="create-task-btn" (click)="goToCreateTask()">Create Task</button>
+    </div>
   </div>
 
   <section class="state" *ngIf="state === 'loading'" data-testid="list-loading">
