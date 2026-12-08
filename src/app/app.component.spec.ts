@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import { UploadApiService } from './upload/upload-api.service';
+import { UPLOAD_DEMO_DELAY_MS, UploadApiService } from './upload/upload-api.service';
 import { UploadFacadeService } from './upload/upload-facade.service';
 
 describe('AppComponent', () => {
@@ -11,7 +11,7 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [UploadApiService, UploadFacadeService],
+      providers: [UploadApiService, UploadFacadeService, { provide: UPLOAD_DEMO_DELAY_MS, useValue: null }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AppComponent);
@@ -31,6 +31,8 @@ describe('AppComponent', () => {
     click('start-uploads');
     expect(getText('status-hero.png')).toBe('uploading');
     expect(getText('progress-hero.png')).toBe('10');
+    expect(getText('status-team.webp')).toBe('uploading');
+    expect(getText('progress-team.webp')).toBe('10');
   });
 
   it('should finish the file after the API flush', () => {
@@ -40,6 +42,10 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(getText('status-hero.png')).toBe('done');
     expect(getText('progress-hero.png')).toBe('100');
+    expect(getText('status-team.webp')).toBe('uploading');
+    uploadApi.flushUpload('team.webp');
+    fixture.detectChanges();
+    expect(getText('status-team.webp')).toBe('done');
   });
 
   function click(testId: string): void {
