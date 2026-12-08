@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, formatDate } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 
@@ -34,7 +34,7 @@ describe('AppComponent', () => {
   });
 
   it('should format release dates and uppercase names through pipes', () => {
-    expect(getText('date-0')).toBe('2025-11-03');
+    expect(acceptedDays('2025-11-03T00:00:00Z')).toContain(getText('date-0'));
     expect(getText('name-0')).toBe('TEAM DASHBOARD');
   });
 
@@ -44,8 +44,13 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(getText('name-0')).toBe('FRESH RELEASE');
     expect(getText('price-0')).toContain('42.50');
-    expect(getText('date-0')).toBe('2026-01-02');
+    expect(acceptedDays('2026-01-02T00:00:00Z')).toContain(getText('date-0'));
   });
+
+  // The day depends on the time zone: accept the local day and the UTC day.
+  function acceptedDays(iso: string): string[] {
+    return [formatDate(iso, 'yyyy-MM-dd', 'en-US'), formatDate(iso, 'yyyy-MM-dd', 'en-US', 'UTC')];
+  }
 
   function getText(testId: string): string {
     const element = host.querySelector(`[data-testid="${testId}"]`);
