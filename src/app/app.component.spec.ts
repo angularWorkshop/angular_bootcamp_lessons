@@ -58,6 +58,7 @@ describe('AppComponent', () => {
       fixture.detectChanges();
 
       expect(input.value).toBe('Denis');
+      expect(getText('preview')).toBe('Preview: Denis');
     }
   });
 
