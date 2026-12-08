@@ -20,6 +20,7 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(query('filters-panel')).toBeTruthy();
     expect(getText('focus-target')).toBe('filters-search');
+    expect(document.activeElement).toBe(query('filters-search'));
   });
 
   it('should restore the results context after apply', () => {
@@ -29,13 +30,17 @@ describe('AppComponent', () => {
     expect(query('filters-panel')).toBeNull();
     expect(getText('focus-target')).toBe('results-heading');
     expect(getText('live-region')).toBe('Showing the filtered results.');
+    expect(document.activeElement).toBe(query('results-heading'));
   });
 
   it('should restore focus to the reopen button after cancel', () => {
     click('open-filters');
     click('cancel-filters');
     fixture.detectChanges();
+    expect(query('filters-panel')).toBeNull();
     expect(getText('focus-target')).toBe('open-filters');
+    expect(getText('live-region')).toBe('Filters closed without changes.');
+    expect(document.activeElement).toBe(query('open-filters'));
   });
 
   function click(testId: string): void {
