@@ -6,9 +6,18 @@
       <p class="hero__text">Build one dashboard feature from components, signals, a service, and honest UI states.</p>
     </div>
 
-    <button type="button" class="hero__action" data-testid="load-dashboard-btn" (click)="loadDashboard()">
-      Load dashboard
-    </button>
+    <div class="hero__actions">
+      <button type="button" class="hero__action" data-testid="load-dashboard-btn" (click)="loadDashboard()">
+        Load dashboard
+      </button>
+      <button
+        type="button"
+        class="hero__action hero__action--secondary"
+        data-testid="simulate-failure-btn"
+        (click)="simulateFailure()">
+        Fail next load
+      </button>
+    </div>
   </header>
 
   @if (screenState() === 'idle') {

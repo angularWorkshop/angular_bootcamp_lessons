@@ -34,6 +34,10 @@ export class AppComponent {
     });
   }
 
+  protected simulateFailure(): void {
+    this.dashboardLessonsService.simulateNextFailure();
+  }
+
   protected selectLesson(lessonId: string): void {
     // TODO: keep the selected lesson id in sync with the clicked card
     void lessonId;
