@@ -31,6 +31,14 @@
     <button type="button" class="toolbar__refresh" data-testid="refresh-btn" (click)="refreshDashboard()">
       Refresh
     </button>
+
+    <button
+      type="button"
+      class="toolbar__refresh toolbar__refresh--secondary"
+      data-testid="simulate-failure-btn"
+      (click)="simulateFailure()">
+      Fail next request
+    </button>
   </section>
 
   @if (screenState() === 'idle') {

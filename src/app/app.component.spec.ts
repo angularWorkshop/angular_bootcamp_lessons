@@ -166,6 +166,35 @@ describe('AppComponent', () => {
     expect(host.querySelector('[data-testid^="lesson-card-"]')).toBeNull();
   });
 
+  it('should keep the search flow alive after a failed request', async () => {
+    dashboardSearchService.searchLessons
+      .mockReturnValueOnce(throwError(() => new Error('Search sync failed')))
+      .mockReturnValueOnce(of(refreshedResults));
+
+    changeStatus('Live');
+    await wait(30);
+    fixture.detectChanges();
+    expectOnlyState('error-state');
+
+    click('refresh-btn');
+    await wait(30);
+    fixture.detectChanges();
+
+    expect(dashboardSearchService.searchLessons).toHaveBeenCalledTimes(2);
+    expectOnlyState('results-state');
+    expect(getAll('lesson-title')).toEqual(['Dashboard Refresh Review']);
+  });
+
+  it('should show the empty state when the request returns no lessons', async () => {
+    dashboardSearchService.searchLessons.mockReturnValue(of([]));
+
+    changeStatus('Archived');
+    await wait(30);
+    fixture.detectChanges();
+
+    expectOnlyState('empty-state');
+  });
+
   function typeQuery(value: string): void {
     const input = getInput();
 

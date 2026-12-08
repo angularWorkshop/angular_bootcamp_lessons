@@ -48,6 +48,10 @@ export class AppComponent {
     this.selectedLessonId.set(lessonId);
   }
 
+  protected simulateFailure(): void {
+    this.dashboardSearchService.simulateNextFailure();
+  }
+
   private bindSearchFlow(): void {
     this.queryChanges
       .pipe(
