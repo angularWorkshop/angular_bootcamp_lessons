@@ -8,7 +8,6 @@ import { LessonDetails } from './lesson-data.service';
     <article class="details" data-testid="details-page">
       <h2 data-testid="details-title">{{ title }}</h2>
       <p data-testid="details-id">Route id: {{ routeId }}</p>
-      <p class="hint">TODO: consume resolved data from ActivatedRoute.data.</p>
     </article>
   `,
 })

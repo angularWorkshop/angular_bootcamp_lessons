@@ -1,8 +1,8 @@
-import { ActivatedRouteSnapshot, RouterStateSnapshot, convertToParamMap } from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, convertToParamMap, provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, of } from 'rxjs';
-import { readFileSync } from 'fs';
-import { join } from 'path';
+import { DetailsPageComponent } from './details-page.component';
 import { routes } from './app.routes';
 import { LessonDataService } from './lesson-data.service';
 import { lessonDetailsResolver } from './lesson-details.resolver';
@@ -35,12 +35,25 @@ describe('Exercise 33.1 — details resolver', () => {
     expect(detailsRoute?.resolve?.['lesson']).toBe(lessonDetailsResolver);
   });
 
-  it('should read data from ActivatedRoute.data in details component', () => {
-    const componentSource = readFileSync(
-      join(process.cwd(), 'src/app/details-page.component.ts'),
-      'utf8',
-    );
+  it('should show resolved lesson data in details component', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          {
+            path: 'details/:id',
+            component: DetailsPageComponent,
+            resolve: { lesson: () => ({ id: '7', title: 'Resolved title' }) },
+          },
+        ]),
+      ],
+    });
 
-    expect(componentSource).toContain('route.data');
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/details/7');
+    harness.detectChanges();
+
+    const root: HTMLElement = harness.routeNativeElement!;
+    expect(root.querySelector('[data-testid="details-title"]')?.textContent?.trim()).toBe('Resolved title');
+    expect(root.querySelector('[data-testid="details-id"]')?.textContent?.trim()).toBe('Route id: 7');
   });
 });
