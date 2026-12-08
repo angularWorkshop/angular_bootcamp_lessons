@@ -13,12 +13,9 @@ export class AppComponent {
 
   protected readonly productIds = [1, 2, 3];
 
-  // TODO: Declare selectedId = signal(1)
+  // TODO: Declare the selectedId signal (product 1 by default)
 
-  // TODO: Declare productResource = resource({
-  //   params: () => ({ id: this.selectedId() }),
-  //   loader: async ({ params }) => this.productService.getProduct(params.id),
-  // })
+  // TODO: Declare productResource with resource(): it reloads when selectedId changes
 
   protected selectProduct(id: number): void {
     // TODO: set selectedId
