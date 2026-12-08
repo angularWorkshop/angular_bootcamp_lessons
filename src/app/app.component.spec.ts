@@ -70,6 +70,14 @@ describe('AppComponent', () => {
     });
   });
 
+  it('should show the synced values after Check sync', () => {
+    click('toggle-theme');
+    click('check-sync');
+
+    expect(getText('document-title-note')).toBe('document.title: Dark mode - Comfortable');
+    expect(getText('local-storage-note')).toContain('"theme":"dark"');
+  });
+
   function click(testId: string): void {
     const button = host.querySelector(`[data-testid="${testId}"]`) as HTMLButtonElement | null;
 

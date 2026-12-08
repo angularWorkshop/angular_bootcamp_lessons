@@ -10,6 +10,8 @@ export class AppComponent {
   protected readonly storageKey = 'preferences-sync';
   protected readonly theme = signal<'light' | 'dark'>('light');
   protected readonly compactMode = signal(false);
+  protected readonly syncedTitle = signal('');
+  protected readonly syncedSnapshot = signal('');
 
   constructor() {
     // TODO: sync theme and compactMode to document.title and localStorage with effect()
@@ -22,6 +24,11 @@ export class AppComponent {
 
   protected toggleCompactMode(): void {
     this.compactMode.update(value => !value);
+  }
+
+  protected readSyncedValues(): void {
+    this.syncedTitle.set(document.title);
+    this.syncedSnapshot.set(localStorage.getItem(this.storageKey) ?? 'nothing stored');
   }
 
   protected currentTitleLabel(): string {
