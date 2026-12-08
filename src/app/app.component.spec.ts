@@ -48,6 +48,14 @@ describe('AppComponent', () => {
     expect(getText('email-invalid-error')).toBe('Enter a valid email address.');
   });
 
+  it('should show the required error only for the field the user left empty', () => {
+    blur('replacement-input');
+
+    expect(getText('replacement-required-error')).toBe('Replacement engineer is required.');
+    expect(host.querySelector('[data-testid="reason-required-error"]')).toBeNull();
+    expect(host.querySelector('[data-testid="email-required-error"]')).toBeNull();
+  });
+
   it('should enable submit and save the handover once the form becomes valid', () => {
     fillInput('handover-reason-input', 'Need coverage during the maintenance window.');
     blur('handover-reason-input');
