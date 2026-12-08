@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, delay, of } from 'rxjs';
+import { Observable, delay, of, switchMap, throwError, timer } from 'rxjs';
 import { LessonSuggestion } from './lesson-suggestions.models';
 
 @Injectable({
@@ -11,7 +11,18 @@ export class LessonSuggestionsService {
     { id: 2, title: 'Fallback UI Workshop', format: 'Workshop', durationMinutes: 32 },
   ];
 
+  private failNextRequest = false;
+
   public getSuggestions(): Observable<LessonSuggestion[]> {
+    if (this.failNextRequest) {
+      this.failNextRequest = false;
+      return timer(700).pipe(switchMap(() => throwError(() => new Error('Suggestions API is unavailable'))));
+    }
+
     return of(this.suggestions).pipe(delay(700));
+  }
+
+  public simulateNextFailure(): void {
+    this.failNextRequest = true;
   }
 }

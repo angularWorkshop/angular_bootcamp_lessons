@@ -4,6 +4,17 @@ import { AppComponent } from './app.component';
 import { LessonSuggestion } from './lesson-suggestions.models';
 import { LessonSuggestionsService } from './lesson-suggestions.service';
 
+jest.mock('rxjs', () => {
+  const actual = jest.requireActual('rxjs');
+
+  return { ...actual, catchError: jest.fn(actual.catchError), tap: jest.fn(actual.tap) };
+});
+
+const { catchError: catchErrorSpy, tap: tapSpy } = jest.requireMock('rxjs') as {
+  catchError: jest.Mock;
+  tap: jest.Mock;
+};
+
 describe('AppComponent', () => {
   let fixture: ComponentFixture<AppComponent>;
   let host: HTMLElement;
@@ -94,6 +105,18 @@ describe('AppComponent', () => {
     expectOnlyState('results-state');
     expect(host.querySelector('[data-testid="fallback-note"]')).toBeNull();
     expect(getAll('suggestion-title')).toEqual(['CatchError in Practice', 'Fallback UI Workshop']);
+  });
+
+  it('should recover from the error inside the stream with catchError and update state in tap', () => {
+    lessonSuggestionsService.getSuggestions.mockReturnValue(throwError(() => new Error('Request failed')));
+    catchErrorSpy.mockClear();
+    tapSpy.mockClear();
+
+    clickButton('load-suggestions-btn');
+
+    expect(catchErrorSpy).toHaveBeenCalled();
+    expect(tapSpy).toHaveBeenCalled();
+    expectOnlyState('results-state');
   });
 
   function clickButton(testId: string): void {
