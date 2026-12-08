@@ -1,6 +1,7 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { CommonModule } from '@angular/common';
+import { isSignal } from '@angular/core';
 
 function tryImport(paths: string[]): any {
   for (const p of paths) {
@@ -76,6 +77,16 @@ describe('Exercise 27.3 — model() Two-Way Binding', () => {
     const cmpDef = (StarRatingComponent as any).ɵcmp;
     expect(cmpDef.inputs?.rating).toBeTruthy();
     expect(cmpDef.outputs?.ratingChange).toBeTruthy();
+    const stars = TestBed.createComponent(StarRatingComponent);
+    const rating = (stars.componentInstance as any).rating;
+    expect(isSignal(rating)).toBe(true);
+    expect(rating()).toBe(0);
+    const emitted: number[] = [];
+    rating.subscribe((v: number) => emitted.push(v));
+    stars.detectChanges();
+    stars.nativeElement.querySelector('[data-testid="star-2"]').click();
+    expect(rating()).toBe(2);
+    expect(emitted).toEqual([2]);
   });
 
   it('should render 5 star buttons', () => {
@@ -98,6 +109,16 @@ describe('Exercise 27.3 — model() Two-Way Binding', () => {
     const cmpDef = (ToggleComponent as any).ɵcmp;
     expect(cmpDef.inputs?.checked).toBeTruthy();
     expect(cmpDef.outputs?.checkedChange).toBeTruthy();
+    const toggle = TestBed.createComponent(ToggleComponent);
+    const checked = (toggle.componentInstance as any).checked;
+    expect(isSignal(checked)).toBe(true);
+    expect(checked()).toBe(false);
+    const emitted: boolean[] = [];
+    checked.subscribe((v: boolean) => emitted.push(v));
+    toggle.detectChanges();
+    toggle.nativeElement.querySelector('[data-testid="toggle-btn"]').click();
+    expect(checked()).toBe(true);
+    expect(emitted).toEqual([true]);
   });
 
   it('should render toggle button', () => {
