@@ -26,6 +26,13 @@ describe('AppComponent', () => {
     expect(getText('guard-message')).toBe('Unsaved changes must be reviewed before closing.');
   });
 
+  it('should close a clean drawer without a warning', () => {
+    click('edit-item-2');
+    click('attempt-close');
+    expect(query('editor-drawer')).toBeNull();
+    expect(query('guard-message')).toBeNull();
+  });
+
   it('should rollback the draft on cancel', () => {
     click('edit-item-1');
     setInput('draft-input', 'Billing dashboard v2');
@@ -40,7 +47,9 @@ describe('AppComponent', () => {
     setInput('draft-input', 'Billing dashboard v2');
     click('save-changes');
     fixture.detectChanges();
+    expect(query('editor-drawer')).toBeNull();
     expect(getText('title-item-1')).toBe('Billing dashboard v2');
+    expect(getText('title-item-2')).toBe('Shipping sync');
   });
 
   function setInput(testId: string, value: string): void {
