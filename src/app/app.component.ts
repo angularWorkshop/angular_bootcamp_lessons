@@ -22,4 +22,11 @@ export class AppComponent {
     this.firstInvalidFieldId = this.errors.name ? 'name' : this.errors.email ? 'email' : 'none';
     this.liveMessage = this.submitSuccess ? 'Profile saved.' : 'Fix the highlighted fields before submitting.';
   }
+
+  // Called by the template right after submit(): moves keyboard focus to the first invalid field.
+  protected focusFirstInvalid(): void {
+    if (this.firstInvalidFieldId !== 'none') {
+      document.getElementById(this.firstInvalidFieldId)?.focus();
+    }
+  }
 }

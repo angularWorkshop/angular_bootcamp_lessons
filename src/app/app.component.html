@@ -3,14 +3,14 @@
   <section class="panel">
     <p class="status" aria-live="polite" data-testid="live-region">{{ liveMessage }}</p>
     <p class="sr-note" data-testid="focus-target">{{ firstInvalidFieldId }}</p>
-    <form class="form-grid" data-testid="profile-form" (ngSubmit)="submit()">
+    <form class="form-grid" data-testid="profile-form" (ngSubmit)="submit(); focusFirstInvalid()">
       <label class="field">Name
-        <input name="name" data-testid="name-input" [(ngModel)]="form.name" [attr.aria-describedby]="errors.name ? 'name-error' : null" />
+        <input id="name" name="name" data-testid="name-input" [(ngModel)]="form.name" [attr.aria-invalid]="errors.name ? 'true' : null" [attr.aria-describedby]="errors.name ? 'name-error' : null" />
       </label>
       @if (errors.name) { <p id="name-error" class="error" data-testid="name-error">{{ errors.name }}</p> }
 
       <label class="field">Email
-        <input name="email" data-testid="email-input" [(ngModel)]="form.email" [attr.aria-describedby]="errors.email ? 'email-error' : null" />
+        <input id="email" name="email" data-testid="email-input" [(ngModel)]="form.email" [attr.aria-invalid]="errors.email ? 'true' : null" [attr.aria-describedby]="errors.email ? 'email-error' : null" />
       </label>
       @if (errors.email) { <p id="email-error" class="error" data-testid="email-error">{{ errors.email }}</p> }
 
