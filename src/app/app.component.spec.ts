@@ -98,13 +98,48 @@ describe('Exercise 29.3 — resource() for Data Loading', () => {
     expect(btn).toBeTruthy();
   });
 
-  it('should render status display', async () => {
+  it('should show loading first and "Status: resolved" after loading', async () => {
     fixture.detectChanges();
+    expect(getText(fixture.nativeElement, 'loading')).toBe('Loading...');
+    expect(getText(fixture.nativeElement, 'status')).toBe('Status: loading');
+
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const status = getText(fixture.nativeElement, 'status');
-    // After loading, status should contain something (resolved, etc.)
-    expect(status.length).toBeGreaterThan(0);
+    expect(fixture.nativeElement.querySelector('[data-testid="loading"]')).toBeNull();
+    expect(getText(fixture.nativeElement, 'status')).toBe('Status: resolved');
+  });
+
+  it('should load through ProductService.getProduct with the selected id', async () => {
+    const spy = jest.spyOn(TestBed.inject(ProductService), 'getProduct');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(spy).toHaveBeenLastCalledWith(1);
+
+    await clickAndSettle(fixture, 'product-btn-3');
+    expect(spy).toHaveBeenLastCalledWith(3);
+    expect(getText(fixture.nativeElement, 'product-name')).toBe('USB-C Hub');
+  });
+
+  it('Reload should call the loader again and keep the product', async () => {
+    const spy = jest.spyOn(TestBed.inject(ProductService), 'getProduct');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const callsBefore = spy.mock.calls.length;
+
+    const reload = fixture.nativeElement.querySelector('[data-testid="reload-btn"]');
+    expect(reload?.textContent?.trim()).toBe('Reload');
+    reload.click();
+    fixture.detectChanges();
+    expect(getText(fixture.nativeElement, 'status')).toBe('Status: reloading');
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(spy.mock.calls.length).toBe(callsBefore + 1);
+    expect(getText(fixture.nativeElement, 'status')).toBe('Status: resolved');
+    expect(getText(fixture.nativeElement, 'product-name')).toBe('Laptop Pro');
   });
 });
