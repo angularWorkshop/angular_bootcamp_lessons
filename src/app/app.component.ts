@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 
 interface RowVm { id: string; title: string; selected: boolean; }
+interface DeletedRow { row: RowVm; index: number; }
 
 @Component({
   selector: 'app-root',
@@ -15,7 +16,7 @@ export class AppComponent {
   ];
   protected confirmOpen = false;
   protected snackbar = '';
-  protected lastDeleted: RowVm[] = [];
+  protected lastDeleted: DeletedRow[] = [];
 
   protected toggleRow(rowId: string): void {
     this.rows = this.rows.map(row => row.id === rowId ? { ...row, selected: !row.selected } : row);
@@ -29,7 +30,11 @@ export class AppComponent {
     // TODO: remove selected rows optimistically, remember them for undo, and show the snackbar.
   }
 
+  protected cancelDelete(): void {
+    // TODO: close the confirm dialog without touching the rows.
+  }
+
   protected undoDelete(): void {
-    // TODO: restore the last deleted rows and clear the snackbar.
+    // TODO: put the last deleted rows back at their old positions and clear the snackbar.
   }
 }

@@ -28,7 +28,18 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(query('row-row-1')).toBeNull();
     expect(query('row-row-2')).toBeNull();
-    expect(query('snackbar')).toBeTruthy();
+    expect(query('row-row-3')).toBeTruthy();
+    expect(query('confirm-dialog')).toBeNull();
+    expect(query('snackbar')?.textContent).toContain('Rows deleted. Undo is available.');
+  });
+
+  it('should close the dialog on cancel and keep the rows', () => {
+    click('toggle-row-1');
+    click('request-delete');
+    click('cancel-delete');
+    expect(query('confirm-dialog')).toBeNull();
+    expect(query('row-row-1')).toBeTruthy();
+    expect(query('snackbar')).toBeNull();
   });
 
   it('should restore the rows after undo', () => {
@@ -37,8 +48,25 @@ describe('AppComponent', () => {
     click('confirm-delete');
     click('undo-delete');
     fixture.detectChanges();
-    expect(query('row-row-1')).toBeTruthy();
+    expect(rowIds()).toEqual(['row-1', 'row-2', 'row-3']);
+    expect(query('selected-row-1')?.textContent?.trim()).toBe('idle');
+    expect(query('snackbar')).toBeNull();
   });
+
+  it('should restore several rows at their old positions', () => {
+    click('toggle-row-1');
+    click('toggle-row-3');
+    click('request-delete');
+    click('confirm-delete');
+    expect(rowIds()).toEqual(['row-2']);
+    click('undo-delete');
+    expect(rowIds()).toEqual(['row-1', 'row-2', 'row-3']);
+    expect(query('selected-row-3')?.textContent?.trim()).toBe('idle');
+  });
+
+  function rowIds(): string[] {
+    return Array.from(host.querySelectorAll('[data-testid^="row-"]')).map(row => (row.getAttribute('data-testid') ?? '').replace(/^row-/, ''));
+  }
 
   function click(testId: string): void {
     const element = query(testId) as HTMLButtonElement | null;
