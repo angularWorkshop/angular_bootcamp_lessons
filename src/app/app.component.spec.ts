@@ -46,6 +46,17 @@ describe('AppComponent', () => {
     expect(getText('status-note')).toBe('Rollback plan missing.');
   });
 
+  it('should subscribe to form changes only once', () => {
+    const component = fixture.componentInstance as unknown as { syncStatus: (value: unknown) => void };
+    const syncSpy = jest.spyOn(component, 'syncStatus');
+
+    fixture.detectChanges();
+    selectValue('severity-select', 'low');
+
+    expect(getText('status-headline')).toBe('LOW via slack');
+    expect(syncSpy.mock.calls.length).toBeLessThanOrEqual(1);
+  });
+
   function selectValue(testId: string, value: string): void {
     const select = host.querySelector(`[data-testid="${testId}"]`) as HTMLSelectElement | null;
 
