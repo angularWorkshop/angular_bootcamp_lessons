@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
   template: `
     <!-- TODO: Implement search box template -->
     <!-- Input: #searchInput, data-testid="search-input", placeholder="Type to search..." -->
-    <!-- Bind (input) event to update query via onInput($event) -->
+    <!-- Report every change of the input text to the parent -->
     <!-- Button: data-testid="focus-btn", text "Focus", click calls focusInput() -->
     <!-- Button: data-testid="clear-btn", text "Clear & Focus", click calls clearAndFocus() -->
     <div class="search-box" data-testid="search-box">
@@ -17,9 +17,7 @@ import { Component } from '@angular/core';
   `,
 })
 export class SearchBoxComponent {
-  // TODO: Declare searchInput = viewChild.required<ElementRef<HTMLInputElement>>('searchInput')
-  // TODO: Declare queryChange = output<string>()
-  // TODO: Add focusInput() method — calls .focus() on native element
-  // TODO: Add clearAndFocus() method — sets input value to '', emits '', calls focus
-  // TODO: Add onInput(event: Event) method — emits input value via queryChange
+  // TODO: Get the input element with a viewChild signal query
+  // TODO: Declare the queryChange output (string)
+  // TODO: Add methods for typing, Focus and Clear & Focus
 }
