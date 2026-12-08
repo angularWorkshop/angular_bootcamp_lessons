@@ -2,6 +2,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { AppModule } from './app.module';
 
 describe('AppComponent', () => {
   let fixture: ComponentFixture<AppComponent>;
@@ -50,26 +51,26 @@ describe('AppComponent', () => {
   it('should show the final AppComponent render stage', () => {
     const renderCard = host.querySelector('[data-testid="entry-stage-render"]');
 
-    expect(renderCard?.textContent).toContain('AppComponent');
+    expect(renderCard?.querySelector('h2')?.textContent?.trim()).toBe('AppComponent');
   });
 
   it('should explain that AppComponent renders inside app-root', () => {
     const renderCard = host.querySelector('[data-testid="entry-stage-render"]');
 
-    expect(renderCard?.textContent).toContain('app-root');
-    expect(renderCard?.textContent).toContain('first visible screen');
+    expect(renderCard?.querySelector('p')?.textContent).toContain('app-root');
+    expect(renderCard?.querySelector('p')?.textContent).toContain('first visible screen');
   });
 
   it('should keep main.ts bootstrapping AppModule', () => {
     const mainTs = readFileSync(join(process.cwd(), 'src/main.ts'), 'utf8');
 
-    expect(mainTs).toContain('bootstrapModule(AppModule)');
+    expect(mainTs).toMatch(/bootstrapModule\(\s*AppModule\s*\)/);
   });
 
   it('should keep AppModule as the root module class', () => {
-    const appModuleTs = readFileSync(join(process.cwd(), 'src/app/app.module.ts'), 'utf8');
+    const bootstrap = (AppModule as any).ɵmod?.bootstrap ?? [];
+    const bootstrapTypes = (typeof bootstrap === 'function' ? bootstrap() : bootstrap) as unknown[];
 
-    expect(appModuleTs).toContain('export class AppModule');
-    expect(appModuleTs).toContain('bootstrap:  [AppComponent]');
+    expect(bootstrapTypes).toContain(AppComponent);
   });
 });
