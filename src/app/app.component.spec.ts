@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { ɵIS_HYDRATION_DOM_REUSE_ENABLED as IS_HYDRATION_DOM_REUSE_ENABLED } from '@angular/core';
 import { AppComponent } from './app.component';
+import { AppModule } from './app.module';
 
 describe('Exercise 35.1 — SSR and hydration setup', () => {
   let fixture: ComponentFixture<AppComponent>;
@@ -27,14 +29,16 @@ describe('Exercise 35.1 — SSR and hydration setup', () => {
     expect(host.querySelector('[data-testid="lead"]')?.textContent).toContain('server-side rendering');
   });
 
-  it('should register provideClientHydration in AppModule', () => {
-    const source = readSource('src/app/app.module.ts');
-    const sourceWithoutComments = source
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/\/\/.*$/gm, '');
+  it('should register provideClientHydration in AppModule providers', () => {
+    const collectTokens = (items: unknown[]): unknown[] =>
+      items.flatMap((item: any) => {
+        if (Array.isArray(item)) return collectTokens(item);
+        if (item?.ɵproviders) return collectTokens(item.ɵproviders);
+        return item?.provide ? [item.provide] : [];
+      });
 
-    expect(sourceWithoutComments).toMatch(/provideClientHydration/);
-    expect(sourceWithoutComments).toMatch(/providers\s*:\s*\[[\s\S]*provideClientHydration\s*\(\s*\)/);
+    const moduleProviders: unknown[] = (AppModule as any).__annotations__[0].providers ?? [];
+    expect(collectTokens(moduleProviders)).toContain(IS_HYDRATION_DOM_REUSE_ENABLED);
   });
 
   it('should avoid direct window-based bootstrap hot-reload hack in main.ts', () => {
