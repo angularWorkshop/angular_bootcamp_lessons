@@ -1,7 +1,7 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { CommonModule } from '@angular/common';
-import { Component, input, computed, InputSignal } from '@angular/core';
+import { isSignal } from '@angular/core';
 
 function tryImport(paths: string[]): any {
   for (const p of paths) {
@@ -70,25 +70,42 @@ describe('Exercise 27.1 — Signal Inputs', () => {
 
   // --- Signal inputs check ---
 
-  it('UserCardComponent should declare "user" as an input', () => {
-    if (!UserCardComponent) return pending('UserCardComponent not found');
+  function createCard(user: any): ComponentFixture<any> {
+    const card = TestBed.createComponent(UserCardComponent);
+    card.componentRef.setInput('user', user);
+    card.detectChanges();
+    return card;
+  }
 
-    const cmpDef = (UserCardComponent as any).ɵcmp;
-    expect(cmpDef).toBeTruthy();
+  const dmitry = { id: 9, firstName: 'dmitry', lastName: 'orlov', email: 'dmitry@example.com', role: 'editor' };
 
-    // Angular compiler stores input mapping in the component definition
-    const inputs = cmpDef.inputs;
-    expect(inputs).toBeTruthy();
-    expect(inputs.user).toBeTruthy();
+  it('UserCardComponent should declare "user" as a signal input', () => {
+    expect(UserCardComponent?.ɵcmp?.inputs?.user).toBeTruthy();
+    const card = createCard(dmitry);
+    expect(isSignal(card.componentInstance.user)).toBe(true);
+    expect(card.componentInstance.user()).toEqual(dmitry);
   });
 
-  it('UserCardComponent should declare "showEmail" as an input', () => {
-    if (!UserCardComponent) return pending('UserCardComponent not found');
+  it('UserCardComponent should declare "showEmail" as a signal input, true by default', () => {
+    expect(UserCardComponent?.ɵcmp?.inputs?.showEmail).toBeTruthy();
+    const card = createCard(dmitry);
+    expect(isSignal(card.componentInstance.showEmail)).toBe(true);
+    expect(card.componentInstance.showEmail()).toBe(true);
+    expect(getText(card.nativeElement, 'email')).toBe('dmitry@example.com');
+    card.componentRef.setInput('showEmail', false);
+    card.detectChanges();
+    expect(card.nativeElement.querySelector('[data-testid="email"]')).toBeNull();
+  });
 
-    const cmpDef = (UserCardComponent as any).ɵcmp;
-    const inputs = cmpDef.inputs;
-    expect(inputs).toBeTruthy();
-    expect(inputs.showEmail).toBeTruthy();
+  it('fullName, initials and roleLabel should be computed from the user input', () => {
+    const card = createCard(dmitry);
+    const cmp = card.componentInstance;
+    expect(isSignal(cmp.fullName)).toBe(true);
+    expect(isSignal(cmp.initials)).toBe(true);
+    expect(isSignal(cmp.roleLabel)).toBe(true);
+    expect(cmp.fullName()).toBe('dmitry orlov');
+    expect(cmp.initials()).toBe('DO');
+    expect(cmp.roleLabel()).toBe('Editor');
   });
 
   // --- Rendered cards ---
@@ -136,17 +153,12 @@ describe('Exercise 27.1 — Signal Inputs', () => {
     expect(emails).toEqual(['anna@example.com', 'boris@example.com', 'clara@example.com']);
   });
 
-  it('should derive computed values correctly (fullName reacts to different data)', () => {
-    // Verify by checking rendered output — first card should show "Anna Petrova"
-    const cards = getAll(fixture.nativeElement, 'user-card');
-    expect(cards.length).toBeGreaterThan(0);
-
-    // Check that initials match the names (derived correctly)
-    const firstName = 'Anna';
-    const lastName = 'Petrova';
-    const expectedInitials = 'AP';
-    const card = cards[0];
-    expect(getText(card, 'full-name')).toBe(`${firstName} ${lastName}`);
-    expect(getText(card, 'initials')).toBe(expectedInitials);
+  it('should update the card when a new user is passed in', () => {
+    const card = createCard(dmitry);
+    card.componentRef.setInput('user', { ...dmitry, firstName: 'Elena', lastName: 'Kim', role: 'admin' });
+    card.detectChanges();
+    expect(getText(card.nativeElement, 'full-name')).toBe('Elena Kim');
+    expect(getText(card.nativeElement, 'initials')).toBe('EK');
+    expect(getText(card.nativeElement, 'role-label')).toBe('Admin');
   });
 });

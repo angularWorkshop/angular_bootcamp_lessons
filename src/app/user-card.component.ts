@@ -18,9 +18,6 @@ import { Component } from '@angular/core';
   `,
 })
 export class UserCardComponent {
-  // TODO: Declare user = input.required<User>()
-  // TODO: Declare showEmail = input(true)
-  // TODO: Add fullName = computed(() => ...)
-  // TODO: Add initials = computed(() => ...) — first letters of firstName and lastName, uppercased
-  // TODO: Add roleLabel = computed(() => ...) — 'admin' -> 'Admin', 'editor' -> 'Editor', 'viewer' -> 'Viewer'
+  // TODO: Declare signal inputs: required user and showEmail (true by default)
+  // TODO: Derive fullName, initials and roleLabel from user
 }

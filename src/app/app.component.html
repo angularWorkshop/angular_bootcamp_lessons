@@ -9,9 +9,7 @@
     {{ showEmails() ? 'Hide Emails' : 'Show Emails' }}
   </button>
 
-  <!-- TODO: Replace the placeholder below with <app-user-card> for each user -->
-  <!-- Use @for to iterate over users() -->
-  <!-- Pass [user]="u" and [showEmail]="showEmails()" -->
+  <!-- TODO: Replace the placeholder with a user card and bind both card inputs -->
   <div class="team__list" data-testid="user-list">
     @for (u of users(); track u.id) {
       <div class="team__placeholder" [attr.data-testid]="'placeholder-' + u.id">

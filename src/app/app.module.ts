@@ -4,6 +4,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 import { AppComponent } from './app.component';
 
+// TODO: AppComponent is declared in this module, so standalone UserCardComponent goes into imports here
+
 
 @NgModule({
   imports: [

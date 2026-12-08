@@ -1,8 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { User } from './user.model';
 
-// TODO: Import UserCardComponent and add it to imports array
-
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
