@@ -33,6 +33,18 @@ describe('AppComponent', () => {
     expect(getText('form-readiness')).toBe('Form blocked');
   });
 
+  it('should mark every empty field with the required error', () => {
+    getWorkspaceForm().setValue({ workspaceName: '', teamCode: '', ownerEmail: '' });
+    fixture.detectChanges();
+
+    const { workspaceName, teamCode, ownerEmail } = getWorkspaceForm().controls;
+
+    expect(workspaceName.hasError('required')).toBe(true);
+    expect(teamCode.hasError('required')).toBe(true);
+    expect(ownerEmail.hasError('required')).toBe(true);
+    expect(getText('workspace-name-state')).toBe('Workspace name: invalid');
+  });
+
   it('should expose built-in required/minlength/email errors and the custom TEAM prefix error', () => {
     const workspaceName = getWorkspaceForm().controls.workspaceName;
     const teamCode = getWorkspaceForm().controls.teamCode;
