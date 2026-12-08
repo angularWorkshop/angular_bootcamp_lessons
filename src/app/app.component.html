@@ -3,11 +3,7 @@
 
   <div class="app-shell__layout">
     <nav class="app-shell__nav" data-testid="nav">
-      <!--
-        TODO: Add routerLinkActive="active" to each link so the active one gets highlighted.
-        For the Dashboard link (path="/"), also add [routerLinkActiveOptions]="{ exact: true }"
-        so it doesn't stay active on every page.
-      -->
+      <!-- TODO: highlight the link of the current page with the "active" class. The Dashboard link must not stay highlighted on other pages. -->
       <a routerLink="/" data-testid="nav-dashboard">Dashboard</a>
       <a routerLink="/settings" data-testid="nav-settings">Settings</a>
       <a routerLink="/profile" data-testid="nav-profile">Profile</a>
