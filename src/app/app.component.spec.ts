@@ -1,6 +1,7 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { CommonModule } from '@angular/common';
+import { EventEmitter, OutputEmitterRef, isSignal } from '@angular/core';
 
 function tryImport(paths: string[]): any {
   for (const p of paths) {
@@ -74,22 +75,43 @@ describe('Exercise 27.2 — Signal Outputs', () => {
     expect(cmpDef?.standalone !== false).toBe(true);
   });
 
-  it('CategoryFilterComponent should declare "categories" as an input', () => {
-    if (!CategoryFilterComponent) return pending('CategoryFilterComponent not found');
-    const cmpDef = (CategoryFilterComponent as any).ɵcmp;
-    expect(cmpDef.inputs?.categories).toBeTruthy();
+  function createFilter(): ComponentFixture<any> {
+    const filter = TestBed.createComponent(CategoryFilterComponent);
+    filter.componentRef.setInput('categories', ['Games', 'Music']);
+    filter.detectChanges();
+    return filter;
+  }
+
+  it('CategoryFilterComponent should declare "categories" as a signal input', () => {
+    expect(CategoryFilterComponent?.ɵcmp?.inputs?.categories).toBeTruthy();
+    const filter = createFilter();
+    expect(isSignal(filter.componentInstance.categories)).toBe(true);
+    expect(filter.componentInstance.categories()).toEqual(['Games', 'Music']);
+    expect(filter.nativeElement.querySelector('[data-testid="category-Music"]')).toBeTruthy();
   });
 
-  it('CategoryFilterComponent should declare "selected" as an output', () => {
-    if (!CategoryFilterComponent) return pending('CategoryFilterComponent not found');
-    const cmpDef = (CategoryFilterComponent as any).ɵcmp;
-    expect(cmpDef.outputs?.selected).toBeTruthy();
+  it('CategoryFilterComponent should declare "selected" with output()', () => {
+    expect(CategoryFilterComponent?.ɵcmp?.outputs?.selected).toBeTruthy();
+    const filter = createFilter();
+    const selected = filter.componentInstance.selected;
+    expect(selected instanceof OutputEmitterRef).toBe(true);
+    expect(selected instanceof EventEmitter).toBe(false);
+    const values: string[] = [];
+    selected.subscribe((v: string) => values.push(v));
+    filter.nativeElement.querySelector('[data-testid="category-Music"]').click();
+    expect(values).toEqual(['Music']);
   });
 
-  it('CategoryFilterComponent should declare "cleared" as an output', () => {
-    if (!CategoryFilterComponent) return pending('CategoryFilterComponent not found');
-    const cmpDef = (CategoryFilterComponent as any).ɵcmp;
-    expect(cmpDef.outputs?.cleared).toBeTruthy();
+  it('CategoryFilterComponent should declare "cleared" with output()', () => {
+    expect(CategoryFilterComponent?.ɵcmp?.outputs?.cleared).toBeTruthy();
+    const filter = createFilter();
+    const cleared = filter.componentInstance.cleared;
+    expect(cleared instanceof OutputEmitterRef).toBe(true);
+    expect(cleared instanceof EventEmitter).toBe(false);
+    let count = 0;
+    cleared.subscribe(() => count++);
+    filter.nativeElement.querySelector('[data-testid="clear-btn"]').click();
+    expect(count).toBe(1);
   });
 
   // --- Rendered filter ---
