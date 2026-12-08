@@ -10,7 +10,6 @@ export class FeedFacadeService {
   public constructor(private readonly stream: FeedStreamService) {}
 
   public connect(): void {
-    this.stream.events$.subscribe(event => this.events.update(list => [event, ...list]));
-    // TODO: also react to disconnect and reconnect status transitions.
+    // TODO: subscribe to the feed events and to the connection status, and write them into the signals.
   }
 }

@@ -5,9 +5,10 @@ import { Subject } from 'rxjs';
 export class FeedStreamService {
   public readonly events$ = new Subject<{ id: string; text: string }>();
   public readonly connection$ = new Subject<'connected' | 'reconnecting' | 'offline'>();
+  private nextId = 1;
 
   public pushEvent(text: string): void {
-    this.events$.next({ id: text, text });
+    this.events$.next({ id: `evt-${this.nextId++}`, text });
   }
 
   public disconnect(): void {
