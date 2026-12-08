@@ -48,6 +48,7 @@ describe('AppComponent', () => {
     click('complete-lesson');
 
     expect(fixture.componentInstance['progress']).not.toBe(initialProgress);
+    expect(initialProgress.completedLessons).toBe(2);
     expect(fixture.componentInstance['progress']).toEqual({
       completedLessons: 3,
       totalLessons: 5,
@@ -76,6 +77,7 @@ describe('AppComponent', () => {
     click('reset-progress');
 
     expect(fixture.componentInstance['progress']).not.toBe(updatedProgress);
+    expect(updatedProgress.completedLessons).toBe(3);
     expect(fixture.componentInstance['progress']).toEqual({
       completedLessons: 0,
       totalLessons: 5,
