@@ -56,6 +56,17 @@ describe('Exercise 29.2 — toObservable: Signal to RxJS', () => {
     expect(getText(fixture.nativeElement, 'search-term')).toBe('Search: an');
   }));
 
+  it('should keep the last query of 2+ chars when the query gets shorter', fakeAsync(() => {
+    typeInInput(fixture, 'an');
+    typeInInput(fixture, 'a');
+    expect(getText(fixture.nativeElement, 'search-term')).toBe('Search: an');
+  }));
+
+  it('should show the search term in lower case', fakeAsync(() => {
+    typeInInput(fixture, 'SV');
+    expect(getText(fixture.nativeElement, 'search-term')).toBe('Search: sv');
+  }));
+
   it('should show matching results for query "an" (Angular)', fakeAsync(() => {
     typeInInput(fixture, 'an');
     const results = fixture.nativeElement.querySelectorAll('.result-item');

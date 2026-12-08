@@ -21,9 +21,7 @@ export class AppComponent {
     { id: 7, name: 'Backbone' },
   ];
 
-  // TODO: Declare query = signal('')
-  // TODO: Create debouncedQuery via toObservable(query).pipe(filter(q => q.length >= 2), distinctUntilChanged())
-  // TODO: Create searchTerm = toSignal(debouncedQuery, { initialValue: '' })
-  // TODO: Create results via toSignal of debouncedQuery.pipe(switchMap(q => of(allItems.filter(...))), { initialValue: [] })
-  // TODO: Create resultCount = computed(() => results().length)
+  // TODO: Declare the query signal
+  // TODO: Build searchTerm from toObservable(query): last query of 2+ chars, lower case
+  // TODO: Build results (empty when the query is shorter than 2 chars) and resultCount
 }
