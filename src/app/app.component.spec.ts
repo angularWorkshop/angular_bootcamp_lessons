@@ -58,6 +58,8 @@ describe('AppComponent', () => {
 
   it('should toggle back to Offline after clicking the toggle button twice', () => {
     clickButton('toggle-btn');
+    expect(getText('user-status')).toBe('Online');
+
     clickButton('toggle-btn');
 
     expect(getText('user-status')).toBe('Offline');
@@ -82,6 +84,15 @@ describe('AppComponent', () => {
     clickButton('promote-btn');
 
     expect(getText('user-role')).toBe('Senior Developer');
+  });
+
+  it('should store the online state and the role in the user model', () => {
+    clickButton('toggle-btn');
+    clickButton('promote-btn');
+
+    const user = (component as any).user;
+    expect(user.isOnline).toBe(true);
+    expect(user.role).toBe('Middle Developer');
   });
 
   function clickButton(testId: string): void {
