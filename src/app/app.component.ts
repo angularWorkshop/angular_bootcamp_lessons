@@ -19,10 +19,7 @@ export class AppComponent {
     { id: '3', name: 'Tablet' },
   ];
 
-  // TODO: Declare selectedId = signal('1')
-  // TODO: Declare editName = linkedSignal(() => ...) — linked to selected product's name
-  // TODO: Declare originalName = computed(() => ...) — original name of selected product
-  // TODO: Declare isModified = computed(() => ...) — editName !== originalName
+  // TODO: Declare selectedId, editName (resets when the selection changes), originalName and isModified
 
   protected selectProduct(id: string): void {
     // TODO: set selectedId

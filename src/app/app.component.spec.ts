@@ -1,5 +1,6 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { isSignal } from '@angular/core';
 
 function getText(el: HTMLElement, testId: string): string {
   const target = el.querySelector(`[data-testid="${testId}"]`);
@@ -147,5 +148,22 @@ describe('Exercise 28.2 — linkedSignal for State Reset', () => {
     // 3. Verify local write still works after reset
     typeInInput(fixture, 'iPad');
     expect(getText(fixture.nativeElement, 'editing-display')).toBe('Editing: iPad');
+  });
+
+  it('editName should follow selectedId right away, without effect or manual reset', () => {
+    const app = fixture.componentInstance as any;
+    expect(isSignal(app.selectedId)).toBe(true);
+    expect(isSignal(app.editName)).toBe(true);
+
+    app.editName.set('Custom');
+    expect(app.editName()).toBe('Custom');
+
+    // Change the source directly: no click, no change detection, no effects.
+    app.selectedId.set('2');
+    expect(app.editName()).toBe('Phone');
+
+    app.editName.set('Smartphone');
+    app.selectedId.set('3');
+    expect(app.editName()).toBe('Tablet');
   });
 });
