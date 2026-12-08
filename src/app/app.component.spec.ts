@@ -115,6 +115,27 @@ describe('AppComponent', () => {
     expectOnlyState('error-state');
   });
 
+  it('should drop stale lessons on error and recover on the next successful load', () => {
+    dashboardLessonsService.loadLessons
+      .mockReturnValueOnce(of(sampleLessons))
+      .mockReturnValueOnce(throwError(() => new Error('Dashboard sync failed')))
+      .mockReturnValueOnce(of(sampleLessons));
+
+    click('load-dashboard-btn');
+    click('lesson-card-lesson-3');
+    click('load-dashboard-btn');
+
+    const component = fixture.componentInstance as any;
+    expectOnlyState('error-state');
+    expect(component.lessons()).toEqual([]);
+    expect(component.selectedLessonId()).toBeNull();
+
+    click('load-dashboard-btn');
+
+    expectOnlyState('success-state');
+    expect(getText('detail-title')).toBe('Signals Progress Snapshot');
+  });
+
   function click(testId: string): void {
     const element = host.querySelector(`[data-testid="${testId}"]`) as HTMLButtonElement | null;
 

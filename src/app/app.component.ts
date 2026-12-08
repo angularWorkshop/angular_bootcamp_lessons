@@ -39,6 +39,10 @@ export class AppComponent {
     });
   }
 
+  protected simulateFailure(): void {
+    this.dashboardLessonsService.simulateNextFailure();
+  }
+
   protected selectLesson(lessonId: string): void {
     this.selectedLessonId.set(lessonId);
   }
