@@ -28,10 +28,11 @@
 
   <section class="sync-card__summary">
     <p class="sync-card__summary-line" data-testid="document-title-note">
-      document.title should reflect the current preferences
+      document.title: {{ syncedTitle() || 'press Check sync' }}
     </p>
     <p class="sync-card__summary-line" data-testid="local-storage-note">
-      localStorage should store the latest snapshot
+      localStorage: {{ syncedSnapshot() || 'press Check sync' }}
     </p>
+    <button type="button" data-testid="check-sync" (click)="readSyncedValues()">Check sync</button>
   </section>
 </main>
