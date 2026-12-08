@@ -16,6 +16,6 @@ import { Component } from '@angular/core';
   `,
 })
 export class StarRatingComponent {
-  // TODO: Declare rating = model(0)
-  // TODO: Add stars = computed(() => Array.from({ length: 5 }, (_, i) => i + 1))
+  // TODO: Declare rating as a model with default 0
+  // TODO: Prepare the list of star numbers 1..5 for the template
 }

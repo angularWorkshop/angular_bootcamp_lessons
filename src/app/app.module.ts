@@ -4,6 +4,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 import { AppComponent } from './app.component';
 
+// TODO: AppComponent is declared in this module, so standalone StarRatingComponent and ToggleComponent go into imports here
+
 
 @NgModule({
   imports: [

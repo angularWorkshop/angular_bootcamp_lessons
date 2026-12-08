@@ -16,6 +16,6 @@ import { Component } from '@angular/core';
   `,
 })
 export class ToggleComponent {
-  // TODO: Declare checked = model(false)
-  // TODO: Add toggle() method that flips checked
+  // TODO: Declare checked as a model with default false
+  // TODO: Add a method that flips checked
 }

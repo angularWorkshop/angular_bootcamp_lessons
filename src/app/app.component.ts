@@ -1,7 +1,5 @@
 import { Component, signal } from '@angular/core';
 
-// TODO: Import StarRatingComponent and ToggleComponent, add to imports
-
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
